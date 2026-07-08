@@ -10,7 +10,7 @@ title: Home
       <p class="intro">
         Hi, I am Tianze Wang, a PhD student in the Paul G. Allen School of
         Computer Science &amp; Engineering at the University of Washington,
-        advised by Sara Mostafavi.
+        advised by <a href="https://saramostafavi.github.io/">Sara Mostafavi</a>.
       </p>
       <p class="intro">
         I am currently interested in LLM agents for science, automated benchmark
@@ -20,14 +20,17 @@ title: Home
       </p>
       <p class="intro">
         Before UW, I completed my BS at Peking University, where I worked in
-        Zemin Zhang's lab. I have also worked with Pan Deng at Microsoft
-        Research and Guotai Xu at the National Institute of Biological Sciences.
+        <a href="http://cancer-pku.cn/">Zemin Zhang</a>'s lab. I have also
+        worked with <a href="https://scholar.google.com/citations?user=qSbYhsQAAAAJ&amp;hl">Pan Deng</a>
+        at Microsoft Research and <a href="http://www.nibs.ac.cn/en/yjsjyimgshow.php?cid=5&amp;sid=6&amp;id=1579">Guotai Xu</a>
+        at the National Institute of Biological Sciences.
       </p>
       <div class="profile-links" aria-label="Profile links">
         <a class="button" href="https://scholar.google.com/citations?user=n0yVkr4AAAAJ&amp;hl">Google Scholar</a>
         <a class="button" href="https://www.linkedin.com/in/tianze-wang-985912281/">LinkedIn</a>
         <a class="button" href="https://x.com/TzWangCompbio">Twitter</a>
       </div>
+      <p class="hero-email"><span>Contact me</span><a href="mailto:tianzew@uw.edu">tianzew@uw.edu</a></p>
     </div>
     <figure class="hero-photo">
       <img src="{{ '/MyPhoto.jpeg' | relative_url }}" alt="Portrait of Tianze Wang" width="1337" height="1819" decoding="async">
@@ -47,10 +50,10 @@ title: Home
         <div class="publication-text">
           <h2><a href="{{ paper.url }}">{{ paper.title }}</a></h2>
           {% if paper.authors_full and paper.authors_full != "" %}
-          <details class="authors">
-            <summary>{{ paper.authors_short }}</summary>
-            <p>{{ paper.authors_full }}</p>
-          </details>
+          <p class="authors expandable-authors">
+            <span class="authors-short">{{ paper.authors_short }}</span>
+            <span class="authors-full" hidden>{{ paper.authors_full }}</span>
+          </p>
           {% else %}
           <p class="authors">{{ paper.authors_short }}</p>
           {% endif %}
@@ -80,7 +83,7 @@ title: Home
         <li>
           <time>Sep. 2019 - Jul. 2023</time>
           <div>
-            <h3>Bachelor Student</h3>
+            <h3>Bachelor of Science</h3>
             <p>School of Life Sciences, Peking University</p>
             <p>Advisor: Zemin Zhang</p>
             <p>Beijing, China</p>
@@ -97,7 +100,6 @@ title: Home
             <h3>Research Intern</h3>
             <p>Microsoft Research</p>
             <p>Mentor: Pan Deng</p>
-            <p>AI for science, drug discovery, single-cell genomics</p>
             <p>Beijing, China</p>
           </div>
         </li>
@@ -107,7 +109,6 @@ title: Home
             <h3>Research Intern</h3>
             <p>National Institute of Biological Sciences</p>
             <p>Mentor: Guotai Xu</p>
-            <p>Oncology research</p>
             <p>Beijing, China</p>
           </div>
         </li>
@@ -126,3 +127,60 @@ title: Home
     </ul>
   </div>
 </section>
+
+<script>
+  const removeAlphaXivBadges = (root = document) => {
+    const items = new Set();
+
+    if (root.nodeType === Node.ELEMENT_NODE) {
+      if (root.matches(".publication-item")) {
+        items.add(root);
+      }
+
+      const closestItem = root.closest(".publication-item");
+      if (closestItem) {
+        items.add(closestItem);
+      }
+    }
+
+    root.querySelectorAll?.(".publication-item").forEach((item) => {
+      items.add(item);
+    });
+
+    items.forEach((item) => {
+      item.querySelectorAll('[href*="alphaxiv" i], [class*="alphaxiv" i], [id*="alphaxiv" i]').forEach((node) => {
+        node.remove();
+      });
+
+      item.querySelectorAll("a, button, div, span").forEach((node) => {
+        const text = node.textContent.replace(/\s+/g, " ").trim().toLowerCase();
+        if (text === "view on alphaxiv" || text === "view on alphaxiv ↗") {
+          node.remove();
+        }
+      });
+    });
+  };
+
+  removeAlphaXivBadges();
+
+  const publicationList = document.querySelector(".publication-list");
+  if (publicationList) {
+    new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            removeAlphaXivBadges(node);
+          }
+        });
+      });
+    }).observe(publicationList, { childList: true, subtree: true });
+  }
+
+  document.querySelectorAll(".expandable-authors .more-authors").forEach((button) => {
+    button.addEventListener("click", () => {
+      const authors = button.closest(".expandable-authors");
+      authors.querySelector(".authors-short").hidden = true;
+      authors.querySelector(".authors-full").hidden = false;
+    });
+  });
+</script>

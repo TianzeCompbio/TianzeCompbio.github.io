@@ -3,7 +3,7 @@
   image: "/assets/img/benchguard.png"
   image_width: 1836
   image_height: 976
-  authors_short: '<a href="https://xinmingtu.cn/">Xinming Tu</a>, <strong>Tianze Wang</strong>, Yingzhou (Minta) Lu, Kexin Huang, Yuanhao Qu, and Sara Mostafavi'
+  authors_short: 'Xinming Tu, <strong>Tianze Wang</strong>, Yingzhou (Minta) Lu, Kexin Huang, Yuanhao Qu, and Sara Mostafavi'
   authors_full: ""
   venue: "arXiv"
   year: "2026"
@@ -13,7 +13,7 @@
   image: "/assets/img/cellnavi.png"
   image_width: 598
   image_height: 618
-  authors_short: '<strong>Tianze Wang*</strong>, Yan Pan*, Fusong Ju*, Shuxin Zheng*, Chang Liu*, 7 more authors'
+  authors_short: '<strong>Tianze Wang*</strong>, Yan Pan*, Fusong Ju*, Shuxin Zheng*, Chang Liu*, <button class="more-authors" type="button">6 more authors</button>, and Pan Deng'
   authors_full: '<strong>Tianze Wang*</strong>, Yan Pan*, Fusong Ju*, Shuxin Zheng*, Chang Liu*, Yaosen Min, Qun Jiang, Xinwei Liu, Huanhuan Xia, Guoqing Liu, Haiguang Liu, and Pan Deng'
   venue: "Nature Cell Biology"
   year: "2025"
