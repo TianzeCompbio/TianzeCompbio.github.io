@@ -1,0 +1,16 @@
+title: Tianze Wang
+description: PhD student at the University of Washington working on AI systems for scientific discovery.
+url: ""
+baseurl: ""
+markdown: kramdown
+permalink: pretty
+
+author:
+  name: Tianze Wang
+  email: tianzew@uw.edu
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

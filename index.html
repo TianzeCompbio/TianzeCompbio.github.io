@@ -1,0 +1,147 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero">
+  <div class="hero-content">
+    <div>
+      <p class="eyebrow">PhD Student · University of Washington</p>
+      <h1>Tianze Wang</h1>
+      <p class="lead">
+        I build AI systems that accelerate scientific discovery through rigorous,
+        evidence-grounded evaluation and learning.
+      </p>
+      <div class="hero-links" aria-label="Profile links">
+        <a class="button primary" href="mailto:{{ site.author.email }}">Email</a>
+        <a class="button" href="{{ '/Tianze_CV_2026_July.pdf' | relative_url }}">CV</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="{{ '/MyPhoto.jpeg' | relative_url }}" alt="Portrait of Tianze Wang" width="1337" height="1819" decoding="async">
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-label">About</div>
+  <div class="section-body">
+    <p>
+      I am a PhD student in the Paul G. Allen School of Computer Science and
+      Engineering at the University of Washington, advised by Sara Mostafavi.
+      My current research centers on LLM agents for science, automated benchmark
+      generation and auditing, scientific machine learning for biological
+      discovery, and reward design for better scientific discovery.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="section-label">Research</div>
+  <div class="section-body research-grid">
+    <article>
+      <h2>Evaluation for Scientific Agents</h2>
+      <p>
+        I study how to build and audit evaluations for AI systems that perform
+        scientific tasks, with an emphasis on reliable ground truth,
+        execution-based checks, ambiguity detection, and benchmark validity.
+      </p>
+    </article>
+    <article>
+      <h2>Reward Design for Discovery</h2>
+      <p>
+        I am interested in reward and evaluation mechanisms that guide AI
+        systems toward discoveries that are useful, valid, evidence-grounded,
+        and reproducible.
+      </p>
+    </article>
+    <article>
+      <h2>Scientific ML for Biology</h2>
+      <p>
+        I develop machine learning methods for biological discovery, including
+        models for single-cell genomics, cellular state transitions, gene
+        programs, and perturbation-driven analysis.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="publications">
+  <div class="section-label">Publications</div>
+  <div class="section-body">
+    <ol class="publication-list">
+      {% for paper in site.data.publications %}
+      <li>
+        <span class="paper-title">{{ paper.title }}</span>
+        <span class="paper-authors">{{ paper.authors }}.</span>
+        <span class="paper-venue">{{ paper.venue }}, {{ paper.year }}.</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="cv">
+  <div class="section-label">CV</div>
+  <div class="section-body">
+    <p>
+      A current CV is available as a PDF.
+      <a href="{{ '/Tianze_CV_2026_July.pdf' | relative_url }}">Download CV</a>.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="section-label">Education</div>
+  <div class="section-body timeline">
+    <article>
+      <div>
+        <h2>University of Washington</h2>
+        <p>PhD, Paul G. Allen School of Computer Science and Engineering</p>
+        <p>Advisor: Sara Mostafavi</p>
+      </div>
+      <time>Sep. 2024 - Present</time>
+    </article>
+    <article>
+      <div>
+        <h2>Peking University</h2>
+        <p>BS, School of Life Sciences</p>
+        <p>Advisor: Zemin Zhang</p>
+      </div>
+      <time>Sep. 2019 - Jun. 2023</time>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-body timeline">
+    <article>
+      <div>
+        <h2>Microsoft Research</h2>
+        <p>Research Intern with Pan Deng</p>
+        <p>AI for science, drug discovery, single-cell genomics</p>
+      </div>
+      <time>Sep. 2023 - Jul. 2024</time>
+    </article>
+    <article>
+      <div>
+        <h2>National Institute of Biological Sciences</h2>
+        <p>Research Intern with Guotai Xu</p>
+        <p>Oncology research</p>
+      </div>
+      <time>Jun. 2020 - Sep. 2020</time>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="awards">
+  <div class="section-label">Awards</div>
+  <div class="section-body">
+    <ul class="compact-list">
+      {% for award in site.data.awards %}
+      <li>{{ award }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
