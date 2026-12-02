@@ -1,3 +1,13 @@
+- title: "A Gene-Program Architecture of Mouse T cells"
+  url: "https://www.biorxiv.org/content/10.64898/2026.09.15.751918v1"
+  image: "/assets/img/immgent-gp.svg"
+  image_width: 600
+  image_height: 600
+  authors_short: 'Ziang Zhang, <strong>Tianze Wang</strong>, Siba Smarak Panigrahi, <button class="more-authors" type="button">5 more authors</button>, David Zemmour, and the immgenT Project'
+  authors_full: 'Ziang Zhang, <strong>Tianze Wang</strong>, Siba Smarak Panigrahi, Peter Carbonetto, Matthew Stephens, Christophe Benoist, Sara Mostafavi, Maria Brbić, David Zemmour, and the immgenT Project'
+  venue: "bioRxiv"
+  year: "2026"
+
 - title: "BenchGuard: Who Guards the Benchmarks? Automated Auditing of LLM Agent Benchmarks"
   url: "https://arxiv.org/abs/2604.24955"
   image: "/assets/img/benchguard.png"
@@ -5,7 +15,7 @@
   image_height: 976
   authors_short: 'Xinming Tu, <strong>Tianze Wang</strong>, Yingzhou (Minta) Lu, Kexin Huang, Yuanhao Qu, and Sara Mostafavi'
   authors_full: ""
-  venue: "arXiv"
+  venue: "Conference on Language Modeling (COLM)"
   year: "2026"
 
 - title: "CellNavi predicts genes directing cellular transitions by learning a gene graph-enhanced cell state manifold"

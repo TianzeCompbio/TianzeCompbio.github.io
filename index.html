@@ -6,6 +6,15 @@ title: Home
 <section class="hero">
   <div class="hero-content">
     <div class="hero-copy">
+      {%- assign phd_start_epoch = 1727247600 -%}
+      {%- assign phd_seconds = 'now' | date: '%s' | minus: phd_start_epoch -%}
+      {%- assign phd_years = phd_seconds | divided_by: 31556952.0 -%}
+      <p class="phd-clock" data-phd-start="2024-09-25T00:00:00-07:00" title="PhD started on Sep. 25, 2024">
+        <span class="phd-clock-dot" aria-hidden="true"></span>
+        <span class="phd-clock-value">{{ phd_years | round: 2 }}</span>
+        <span class="phd-clock-unit">years into my PhD</span>
+        <span class="phd-clock-track" aria-hidden="true"><span class="phd-clock-fill"></span></span>
+      </p>
       <h1>Tianze Wang <span>王天泽</span></h1>
       <p class="intro">
         Hi, I am Tianze Wang, a PhD student in the Paul G. Allen School of
@@ -13,10 +22,13 @@ title: Home
         advised by <a href="https://saramostafavi.github.io/">Sara Mostafavi</a>.
       </p>
       <p class="intro">
-        I am currently interested in LLM agents for science, automated benchmark
-        generation and auditing, scientific machine learning for biological
-        discovery, and reward/evaluation mechanisms for useful, valid,
-        evidence-grounded, and reproducible discoveries.
+        My research focuses on automatically generating reliable feedback
+        signals for AI systems in science. I build pipelines that turn
+        scientific papers and data into verifiable evaluation and training
+        signals, including automated benchmark generation, benchmark auditing,
+        and scalable task generation for reinforcement learning of scientific
+        agents. My goal is to use these signals to build better AI systems for
+        scientific discovery.
       </p>
       <p class="intro">
         Before UW, I completed my BS at Peking University, where I worked in
@@ -26,6 +38,7 @@ title: Home
         at the National Institute of Biological Sciences.
       </p>
       <div class="profile-links" aria-label="Profile links">
+        <a class="button button-solid" href="{{ site.cv_file | relative_url }}">CV (PDF)</a>
         <a class="button" href="https://scholar.google.com/citations?user=n0yVkr4AAAAJ&amp;hl">Google Scholar</a>
         <a class="button" href="https://www.linkedin.com/in/tianze-wang-985912281/">LinkedIn</a>
         <a class="button" href="https://x.com/TzWangCompbio">Twitter</a>
@@ -35,6 +48,20 @@ title: Home
     <figure class="hero-photo">
       <img src="{{ '/MyPhoto.jpeg' | relative_url }}" alt="Portrait of Tianze Wang" width="1337" height="1819" decoding="async">
     </figure>
+  </div>
+</section>
+
+<section class="section news-section" id="news">
+  <div class="section-label">News</div>
+  <div class="section-body">
+    <ul class="news-list">
+      {% for item in site.data.news %}
+      <li>
+        <time>{{ item.date }}</time>
+        <p>{{ item.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
@@ -68,6 +95,7 @@ title: Home
 <section class="section cv-section" id="cv">
   <div class="section-label">Education and Research Experience</div>
   <div class="section-body">
+    <p class="cv-download">For more details, see my <a href="{{ site.cv_file | relative_url }}">full CV (PDF)</a>.</p>
     <div class="cv-group">
       <h2>Education</h2>
       <ol class="cv-list">
@@ -81,7 +109,7 @@ title: Home
           </div>
         </li>
         <li>
-          <time>Sep. 2019 - Jul. 2023</time>
+          <time>Sep. 2019 - Jun. 2023</time>
           <div>
             <h3>Bachelor of Science</h3>
             <p>School of Life Sciences, Peking University</p>
@@ -100,6 +128,7 @@ title: Home
             <h3>Research Intern</h3>
             <p>Microsoft Research</p>
             <p>Mentor: Pan Deng</p>
+            <p class="cv-focus">AI for science, drug discovery, single-cell genomics</p>
             <p>Beijing, China</p>
           </div>
         </li>
@@ -109,6 +138,7 @@ title: Home
             <h3>Research Intern</h3>
             <p>National Institute of Biological Sciences</p>
             <p>Mentor: Guotai Xu</p>
+            <p class="cv-focus">Oncology research</p>
             <p>Beijing, China</p>
           </div>
         </li>
@@ -183,4 +213,23 @@ title: Home
       authors.querySelector(".authors-full").hidden = false;
     });
   });
+
+  const phdClock = document.querySelector(".phd-clock");
+  if (phdClock) {
+    const start = Date.parse(phdClock.dataset.phdStart);
+    const msPerYear = 365.2425 * 24 * 60 * 60 * 1000;
+    const value = phdClock.querySelector(".phd-clock-value");
+    const fill = phdClock.querySelector(".phd-clock-fill");
+
+    const tick = () => {
+      const years = Math.max(0, (Date.now() - start) / msPerYear);
+      value.textContent = years.toFixed(8);
+      fill.style.width = `${((years % 1) * 100).toFixed(3)}%`;
+      phdClock.title = `PhD started on Sep. 25, 2024 · currently in year ${Math.floor(years) + 1}`;
+    };
+
+    tick();
+    phdClock.classList.add("is-live");
+    setInterval(tick, 100);
+  }
 </script>
