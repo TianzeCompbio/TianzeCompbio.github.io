@@ -1,7 +1,7 @@
 title: Tianze Wang
 description: PhD student at the University of Washington building reliable feedback signals for AI systems in science.
 cv_file: /Tianze_CV_2026_Nov.pdf
-url: ""
+url: "https://tianzecompbio.github.io"
 baseurl: ""
 markdown: kramdown
 permalink: pretty

@@ -15,4 +15,6 @@ Then open `http://localhost:4000`.
 
 ## GitHub Pages
 
-Publish the repository from the root of the main branch in GitHub Pages settings.
+Live at https://tianzecompbio.github.io/ — GitHub Pages builds the site from the root of the `main` branch on every push.
+
+To update the site: edit files, then `git push origin main`. News items live in `_data/news.yml`, publications in `_data/publications.yml`, and the CV link in `cv_file` in `_config.yml`.
