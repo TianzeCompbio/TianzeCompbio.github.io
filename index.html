@@ -13,7 +13,6 @@ title: Home
         <span class="phd-clock-dot" aria-hidden="true"></span>
         <span class="phd-clock-value">{{ phd_years | round: 2 }}</span>
         <span class="phd-clock-unit">years into my PhD</span>
-        <span class="phd-clock-track" aria-hidden="true"><span class="phd-clock-fill"></span></span>
       </p>
       <h1>Tianze Wang <span>王天泽</span></h1>
       <p class="intro">
@@ -205,12 +204,10 @@ title: Home
     const start = Date.parse(phdClock.dataset.phdStart);
     const msPerYear = 365.2425 * 24 * 60 * 60 * 1000;
     const value = phdClock.querySelector(".phd-clock-value");
-    const fill = phdClock.querySelector(".phd-clock-fill");
 
     const tick = () => {
       const years = Math.max(0, (Date.now() - start) / msPerYear);
       value.textContent = years.toFixed(8);
-      fill.style.width = `${((years % 1) * 100).toFixed(3)}%`;
       phdClock.title = `PhD started on Sep. 25, 2024 · currently in year ${Math.floor(years) + 1}`;
     };
 
