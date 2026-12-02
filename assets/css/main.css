@@ -330,42 +330,6 @@ p {
   margin: 0 0 14px;
 }
 
-.news-list {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.news-list li {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 18px;
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--line);
-}
-
-.news-list li:first-child {
-  padding-top: 0;
-}
-
-.news-list li:last-child {
-  border-bottom: 0;
-}
-
-.news-list time {
-  color: var(--amber);
-  font-size: 0.9rem;
-  font-weight: 850;
-  white-space: nowrap;
-}
-
-.news-list p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
 .cv-download {
   color: var(--muted);
   font-size: 0.96rem;
@@ -672,12 +636,7 @@ p {
     gap: 10px;
   }
 
-  .news-list li {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-
-  .phd-clock {
+    .phd-clock {
     font-size: 0.84rem;
   }
 }

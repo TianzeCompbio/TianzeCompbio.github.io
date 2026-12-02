@@ -1,6 +1,27 @@
+# Jekyll build output and caches
 _site/
 .jekyll-cache/
+.jekyll-metadata
 .sass-cache/
 .bundle/
 vendor/
 Gemfile.lock
+
+# Editor / agent tool settings
+.vscode/
+.idea/
+.agents/
+.codex/
+.claude/
+
+# OS junk
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secrets (never commit)
+.env
+.env.*
+
+# Old CV versions (only the one in _config.yml `cv_file` is published)
+Tianze_CV_2026_July.pdf

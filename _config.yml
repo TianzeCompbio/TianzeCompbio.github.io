@@ -15,3 +15,4 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - Tianze_CV_2026_July.pdf
